@@ -1,0 +1,258 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private student profile, chosen BAC stream, XP/rank gamification, and workshop theme preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Student display name" },
+        "streamId": {
+          "type": "string",
+          "enum": ["SE", "MT", "TM_GC", "TM_GE", "TM_GM", "TM_GP", "GE", "LP", "LE"],
+          "description": "Algerian Baccalaureate stream code"
+        },
+        "xp": { "type": "integer", "description": "Total experience points earned" },
+        "rank": {
+          "type": "string",
+          "enum": ["bronze", "silver", "gold", "platinum", "diamond", "master"],
+          "description": "Current student rank tier"
+        },
+        "streakDays": { "type": "integer", "description": "Consecutive study days" },
+        "totalFocusMinutes": { "type": "integer", "description": "Total Pomodoro focus minutes" },
+        "energyMode": {
+          "type": "string",
+          "enum": ["high", "medium", "low"],
+          "description": "Daily student energy mode"
+        },
+        "nightBeforeMode": { "type": "boolean", "description": "Night-before-exam intensive mode toggle" },
+        "accentTheme": {
+          "type": "string",
+          "enum": ["aurora", "emerald", "amber", "violet"],
+          "description": "Workshop visual accent preset"
+        },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "streamId", "xp", "rank", "streakDays", "totalFocusMinutes", "energyMode", "nightBeforeMode", "accentTheme", "createdAt", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Non-PII public leaderboard projection for competitive Pomodoro rankings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "streamId": { "type": "string" },
+        "xp": { "type": "integer" },
+        "rank": { "type": "string", "enum": ["bronze", "silver", "gold", "platinum", "diamond", "master"] },
+        "streakDays": { "type": "integer" },
+        "publicVisible": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "streamId", "xp", "rank", "streakDays", "publicVisible", "updatedAt"]
+    },
+    "DailyTask": {
+      "title": "DailyTask",
+      "description": "Daily study plan task organized into 3 stages and energy levels.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "stage": { "type": "string", "enum": ["morning", "afternoon", "evening"] },
+        "energyTag": { "type": "string", "enum": ["high", "medium", "low"] },
+        "done": { "type": "boolean" },
+        "carriedOver": { "type": "boolean" },
+        "dueDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subject", "stage", "energyTag", "done", "carriedOver", "dueDate", "createdAt", "updatedAt"]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "Per-lesson review status, favorite flag, and quiz mastery.",
+      "type": "object",
+      "properties": {
+        "lessonId": { "type": "string" },
+        "subject": { "type": "string" },
+        "favorite": { "type": "boolean" },
+        "reviewStatus": { "type": "string", "enum": ["not_started", "in_progress", "mastered"] },
+        "quizAccuracy": { "type": "integer" },
+        "attempts": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lessonId", "subject", "favorite", "reviewStatus", "quizAccuracy", "attempts", "updatedAt"]
+    },
+    "Flashcard": {
+      "title": "Flashcard",
+      "description": "Spaced repetition flashcard with Leitner/SM-2 box interval.",
+      "type": "object",
+      "properties": {
+        "subject": { "type": "string" },
+        "front": { "type": "string" },
+        "back": { "type": "string" },
+        "box": { "type": "integer" },
+        "intervalDays": { "type": "integer" },
+        "nextReviewEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subject", "front", "back", "box", "intervalDays", "nextReviewEpochMs", "createdAt", "updatedAt"]
+    },
+    "PomodoroSession": {
+      "title": "PomodoroSession",
+      "description": "Completed Pomodoro study session log.",
+      "type": "object",
+      "properties": {
+        "subject": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "xpEarned": { "type": "integer" },
+        "focusMode": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subject", "durationMinutes", "xpEarned", "focusMode", "createdAt"]
+    },
+    "ExamAttempt": {
+      "title": "ExamAttempt",
+      "description": "Completed BAC exam simulator attempt used for score tracking and weakness map.",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string" },
+        "subject": { "type": "string" },
+        "year": { "type": "integer" },
+        "scoreOutOf20": { "type": "number" },
+        "correctCount": { "type": "integer" },
+        "totalCount": { "type": "integer" },
+        "weakTopics": { "type": "array" },
+        "durationSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examId", "subject", "year", "scoreOutOf20", "correctCount", "totalCount", "weakTopics", "durationSeconds", "createdAt"]
+    },
+    "StudySite": {
+      "title": "StudySite",
+      "description": "AI-generated HTML revision micro-site saved to cloud.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "htmlContent": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subject", "htmlContent", "createdAt", "updatedAt"]
+    },
+    "TutorPersona": {
+      "title": "TutorPersona",
+      "description": "Custom student-built AI tutor persona with teaching style, dialect/language, difficulty, consent-based memory summary, and bond progression.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Custom tutor display name" },
+        "avatarEmoji": { "type": "string", "description": "Emoji avatar for the persona" },
+        "style": { "type": "string", "enum": ["SOCRATIC", "FRIENDLY", "STRICT", "CHALLENGER"] },
+        "language": { "type": "string", "enum": ["AR_FUSHA", "AR_DARIJA_LIGHT", "FR_TERMS"] },
+        "difficulty": { "type": "string", "enum": ["SUPPORT", "STANDARD", "EXAM"] },
+        "specialties": { "type": "array", "description": "Subjects this tutor specializes in" },
+        "tone": { "type": "string", "description": "Tutor tone description" },
+        "signature": { "type": "string", "description": "Signature teaching catchphrase or habit" },
+        "memoryEnabled": { "type": "boolean", "description": "Whether student consented to persona memory" },
+        "memorySummary": { "type": "string", "description": "Text-only summary of student strengths/weaknesses (<= 1000 chars)" },
+        "bondLevel": { "type": "integer", "description": "Tutor bond level (1..100)" },
+        "sessionsCount": { "type": "integer", "description": "Number of study interactions with this persona" },
+        "unlockedModes": { "type": "array", "description": "Unlocked teaching modes based on bond level" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "avatarEmoji", "style", "language", "difficulty", "specialties", "tone", "signature", "memoryEnabled", "memorySummary", "bondLevel", "sessionsCount", "unlockedModes", "createdAt", "updatedAt"]
+    },
+    "CharacterState": {
+      "title": "CharacterState",
+      "description": "Private student animated character customization, owned skins inventory, and task coins wallet.",
+      "type": "object",
+      "properties": {
+        "coins": { "type": "integer", "description": "Task reward coins spent on character skins" },
+        "ownedSkins": { "type": "array", "description": "List of unlocked skin IDs" },
+        "equippedSkinId": { "type": "string" },
+        "hairStyle": { "type": "string" },
+        "skinTone": { "type": "string" },
+        "outfitColor": { "type": "string" },
+        "accessoryId": { "type": "string" },
+        "motto": { "type": "string" },
+        "loungeStatus": { "type": "string", "enum": ["studying", "break"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["coins", "ownedSkins", "equippedSkinId", "hairStyle", "skinTone", "outfitColor", "accessoryId", "motto", "loungeStatus", "createdAt", "updatedAt"]
+    },
+    "ServerLoungeMember": {
+      "title": "ServerLoungeMember",
+      "description": "Public non-PII animated character presence in the Break Lounge server room.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "streamId": { "type": "string" },
+        "rank": { "type": "string", "enum": ["bronze", "silver", "gold", "platinum", "diamond", "master"] },
+        "xp": { "type": "integer" },
+        "equippedSkinId": { "type": "string" },
+        "hairStyle": { "type": "string" },
+        "skinTone": { "type": "string" },
+        "outfitColor": { "type": "string" },
+        "accessoryId": { "type": "string" },
+        "motto": { "type": "string" },
+        "loungeStatus": { "type": "string", "enum": ["studying", "break"] },
+        "cheersCount": { "type": "integer" },
+        "publicVisible": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "streamId", "rank", "xp", "equippedSkinId", "hairStyle", "skinTone", "outfitColor", "accessoryId", "motto", "loungeStatus", "cheersCount", "publicVisible", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student profile and settings"
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public non-PII competitive Pomodoro leaderboard"
+    },
+    "/serverLounge/{userId}": {
+      "schema": { "$ref": "#/entities/ServerLoungeMember" },
+      "description": "Public non-PII animated student characters visible in the Break Lounge"
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/DailyTask" },
+      "description": "Student daily plan tasks"
+    },
+    "/users/{userId}/lessonProgress/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonProgress" },
+      "description": "Student lesson progress, favorites, and accuracy"
+    },
+    "/users/{userId}/flashcards/{cardId}": {
+      "schema": { "$ref": "#/entities/Flashcard" },
+      "description": "Spaced repetition flashcards"
+    },
+    "/users/{userId}/pomodoroSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/PomodoroSession" },
+      "description": "Completed Pomodoro study sessions"
+    },
+    "/users/{userId}/examAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/ExamAttempt" },
+      "description": "BAC exam simulator attempts and weak topics"
+    },
+    "/users/{userId}/studySites/{siteId}": {
+      "schema": { "$ref": "#/entities/StudySite" },
+      "description": "Saved AI-generated HTML revision pages"
+    },
+    "/users/{userId}/tutorPersonas/{personaId}": {
+      "schema": { "$ref": "#/entities/TutorPersona" },
+      "description": "Student-owned custom AI tutor personas and memory summaries"
+    },
+    "/users/{userId}/characterState/{docId}": {
+      "schema": { "$ref": "#/entities/CharacterState" },
+      "description": "Private student character customization, coins wallet, and owned skins"
+    }
+  }
+}

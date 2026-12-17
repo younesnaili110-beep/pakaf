@@ -1,0 +1,6 @@
+{
+  "name": "BAC Assistant",
+  "description": "منصة مراجعة البكالوريا الجزائرية لكل الشعب: دروس منظمة، أستاذ ذكي باحث، خطة يومية، بومودورو ورتب، بنك مواضيع، بطاقات مراجعة، وصانع مواقع.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
